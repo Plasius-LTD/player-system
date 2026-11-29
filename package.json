@@ -90,7 +90,7 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@plasius/ai-speech": "^1.0.11",
-    "@plasius/training": "^1.0.9"
+    "@plasius/ai-speech": "^1.0.12",
+    "@plasius/training": "^1.0.10"
   }
 }
