@@ -3,6 +3,20 @@
 All notable changes to this project will be documented in this file.
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.1.27] - 2026-12-06
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-06). Refresh published Plasius package baselines after upstream releases.
 
 - **Added**
@@ -362,3 +376,4 @@ All notable changes to this project will be documented in this file.
 [0.1.24]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.24
 [0.1.25]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.25
 [0.1.26]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.26
+[0.1.27]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.27
