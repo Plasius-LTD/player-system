@@ -10,6 +10,20 @@ All notable changes to this project will be documented in this file.
   - (placeholder)
 
 - **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.1.29] - 2026-12-19
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
   - Keep declined and other non-positive quest outcomes out of preference evidence, and count each quest only once when learning from positive outcomes.
 
 - **Security**
@@ -394,3 +408,4 @@ All notable changes to this project will be documented in this file.
 [0.1.26]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.26
 [0.1.27]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.27
 [0.1.28]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.28
+[0.1.29]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.29
