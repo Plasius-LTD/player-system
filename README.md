@@ -203,9 +203,18 @@ The inherited rollout flag is
 `isekai.player-system.missions.enabled`. Hosts must pass the evaluated flag
 state explicitly; a disabled state returns no proposal. With the flag enabled,
 `generatePlayerSystemMission()` uses conservative bootstrap guidance until the
-preference model has three corroborating signals at or above `0.65` confidence,
+preference model has three corroborating signals with average confidence of at
+least `0.65`,
 then ranks readiness-safe candidates using preference, MCC focus, nearby
 opportunities, and world-state pressure.
+
+Accepting, pinning or completing a quest can contribute preference evidence.
+Only the strongest positive result per mission counts, so repeated actions on
+one quest cannot establish a category preference. Declines, refusals, ignored
+offers, failures and abandonments remain in mission history and neither add
+evidence nor displace existing evidence. Restoring typed mission signals applies
+the same rules. These decisions and the synthetic player journeys run locally
+without a model or an evaluation service.
 
 ```ts
 const generation = generatePlayerSystemMission({

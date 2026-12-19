@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Keep declined and other non-positive quest outcomes out of preference evidence, and count each quest only once when learning from positive outcomes.
 
 - **Security**
   - (placeholder)
