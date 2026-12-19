@@ -16,9 +16,12 @@ used before that threshold or when adaptive candidates are not safe.
 
 Lifecycle snapshots are immutable. Valid transitions cover proposal,
 acceptance, activation, refusal/decline/ignore, pinning, completion,
-failure/abandonment, reward surfacing, and cooldown. Decision transitions emit
-signals compatible with the core runtime preference model so hosts can update
-learning without exposing hidden judgment values.
+failure/abandonment, reward surfacing, and cooldown. Decision transitions
+retain their outcome signals in mission history. Preference scoring uses only
+accepted, pinned and completed outcomes, retaining the strongest confidence per
+mission ID. Other outcomes do not add or evict evidence and do not imply a
+category dislike. Runtime ingestion and restoration from typed mission history
+both reduce evidence before applying the retention limit.
 
 Reward decisions retain the governance preflight result and structured
 explanation metadata. Requested rewards are approved, bounded and marked
@@ -36,4 +39,6 @@ back, disable the missions flag and stop constructing mission proposals.
 
 The package tests verify rollout behavior, bootstrap/adaptive inputs,
 transition validity, confidence-scored signal emission, runtime integration,
-cooldown boundaries, and reward governance outcomes.
+cooldown boundaries, and reward governance outcomes. Synthetic journeys replay
+declines, positive choices across distinct quests, repeated outcomes on one
+quest, and history restoration with no external evaluation service.

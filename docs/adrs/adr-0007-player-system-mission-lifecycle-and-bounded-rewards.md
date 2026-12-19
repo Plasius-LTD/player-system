@@ -30,8 +30,9 @@ Add a renderer-neutral mission orchestration boundary to
    completed, failed, rewarding, and cooldown transitions;
 5. converts acceptance, refusal/decline/ignore, pinning, completion, failure,
    and abandonment into confidence-scored `PlayerPreferenceSignal` values;
-6. provides a helper that records those signals through the existing runtime
-   preference model; and
+6. preserves outcome history while recording only positive evidence through
+   the existing runtime model, using the strongest positive outcome per
+   mission. The same rule applies when typed outcomes are restored; and
 7. invokes governance reward preflight before returning approved, modified, or
    rejected reward outcomes. Rejected rewards cannot enter the rewarding state.
 

@@ -21,8 +21,12 @@ a hard lower bound on candidate eligibility.
 `createPlayerSystemMission()` creates an immutable `proposed` snapshot.
 `transitionPlayerSystemMission()` is the only lifecycle mutation boundary and
 supports the complete proposal-to-cooldown path. Decision transitions produce
-confidence-scored signals. `applyPlayerSystemMissionTransition()` forwards
-those signals to `PlayerSystemRuntime.recordPreferenceSignal()`.
+confidence-scored signals for mission history.
+`applyPlayerSystemMissionTransition()` forwards only acceptance, pinning and
+completion to `PlayerSystemRuntime.recordPreferenceSignal()`. The preference
+model retains at most one positive outcome per mission (highest confidence)
+before applying the runtime's history limit. Restoring typed outcomes follows
+the same reduction and preserves independent non-mission signals.
 
 `evaluatePlayerSystemMissionReward()` always calls the existing governance
 preflight. It caps an allowed amount to the remaining global and session

@@ -1890,10 +1890,40 @@ export function createPlayerSystemSessionState(
 export function createPlayerSystemPreferenceModelState(
   signals: readonly PlayerPreferenceSignal[] = []
 ): PlayerSystemPreferenceModelState {
-  const normalizedSignals = signals.map((signal) => {
+  return reducePreferenceEvidence(signals);
+}
+
+function isPositiveMissionDecision(decision: unknown): boolean {
+  return decision === "accepted" || decision === "pinned" || decision === "completed";
+}
+
+function reducePreferenceEvidence(
+  signals: readonly PlayerPreferenceSignal[],
+  limit?: number
+): PlayerSystemPreferenceModelState {
+  const evidence: PlayerPreferenceSignal[] = [];
+  const missionPositions = new Map<string, number>();
+  for (const signal of signals) {
     assertPreferenceSignal(signal);
-    return Object.freeze({ ...signal });
-  });
+    if (!("missionId" in signal && typeof signal.missionId === "string" && "decision" in signal)) {
+      evidence.push(signal);
+      continue;
+    }
+    if (!isPositiveMissionDecision(signal.decision)) {
+      continue;
+    }
+
+    const position = missionPositions.get(signal.missionId);
+    if (position === undefined) {
+      missionPositions.set(signal.missionId, evidence.length);
+      evidence.push(signal);
+    } else if (signal.confidence > evidence[position]!.confidence) {
+      // Stronger evidence replaces the earlier outcome without adding a vote.
+      evidence[position] = signal;
+    }
+  }
+  const retained = limit === undefined ? evidence : evidence.slice(-limit);
+  const normalizedSignals = retained.map((signal) => Object.freeze({ ...signal }));
   const profileStats = new Map<
     PlayerPreferenceSignalKind,
     { count: number; confidenceTotal: number }
@@ -1960,10 +1990,14 @@ export function createPlayerSystemRuntime(
 
   let registrations = (input.modules ?? []).map(normalizeModuleRegistration);
   assertUniqueModuleRegistrations(registrations);
-  let session = createPlayerSystemSessionState(input.session);
-  let preferenceModel = createPlayerSystemPreferenceModelState(
-    session.preferenceSignals
+  let preferenceModel = reducePreferenceEvidence(
+    input.session.preferenceSignals ?? [],
+    maxRetainedPreferenceSignals
   );
+  let session = createPlayerSystemSessionState({
+    ...input.session,
+    preferenceSignals: preferenceModel.signals,
+  });
   let state = createPlayerSystemRuntimeState(
     session,
     preferenceModel,
@@ -2035,16 +2069,14 @@ export function createPlayerSystemRuntime(
     recordPreferenceSignal: (
       signal: PlayerPreferenceSignal
     ): PlayerSystemPreferenceModelState => {
-      assertPreferenceSignal(signal);
-      const preferenceSignals = [
-        ...session.preferenceSignals,
-        Object.freeze({ ...signal }),
-      ].slice(-maxRetainedPreferenceSignals);
+      preferenceModel = reducePreferenceEvidence(
+        [...session.preferenceSignals, signal],
+        maxRetainedPreferenceSignals
+      );
       session = createPlayerSystemSessionState({
         ...session,
-        preferenceSignals,
+        preferenceSignals: preferenceModel.signals,
       });
-      preferenceModel = createPlayerSystemPreferenceModelState(preferenceSignals);
       refreshState();
       return preferenceModel;
     },
@@ -2554,8 +2586,9 @@ export function applyPlayerSystemMissionTransition(
   input: PlayerSystemMissionTransitionInput
 ): PlayerSystemMissionRuntimeTransitionResult {
   const result = transitionPlayerSystemMission(mission, input);
-  const preferenceModel = result.learningSignal
-    ? runtime.recordPreferenceSignal(result.learningSignal)
+  const signal = result.learningSignal;
+  const preferenceModel = signal && isPositiveMissionDecision(signal.decision)
+    ? runtime.recordPreferenceSignal(signal)
     : runtime.getState().preferenceModel;
 
   return Object.freeze({ ...result, preferenceModel });
