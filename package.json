@@ -16,7 +16,17 @@
       "import": "./dist/index.js",
       "require": "./dist/index.cjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./characters": {
+      "import": {
+        "types": "./dist/characters.d.ts",
+        "default": "./dist/characters.js"
+      },
+      "require": {
+        "types": "./dist/characters.d.cts",
+        "default": "./dist/characters.cjs"
+      }
+    }
   },
   "scripts": {
     "build": "tsup",

@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Optional portable character creation/readiness/selection policy helpers, with host-owned confirmation rules and safe errors. Draft characters are never selectable.
+
 All notable changes to this project will be documented in this file.
 ## Unreleased
 

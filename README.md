@@ -461,3 +461,13 @@ channel and retains a known clean pointer. Never restore the private record,
 hosted CI, or a removed npm version. See [ADR 0013](docs/adrs/adr-0013-trusted-self-hosted-ci.md)
 and the [release qualification design](docs/design/0009-public-release-qualification.md).
 <!-- END PLASIUS RELEASE INTEGRITY -->
+
+## Character creation and selectable readiness
+
+The optional `@plasius/player-system/characters` entry shares creation/name
+normalization, stage-aware confirmations and selectable readiness. The host
+authenticates ownership, supplies policy, persists the roster and verifies
+current selection before world/System effects. These pure helpers grant no
+authority and do not create a second character store.
+See [the contract](docs/character-entry-policy.md) and
+[ADR0015](docs/adrs/adr-0015-character-entry-policy.md).
