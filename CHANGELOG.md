@@ -2,10 +2,25 @@
 
 ## [Unreleased]
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.2.0] - 2026-12-26
+
 ### Added
 - Optional portable character creation/readiness/selection policy helpers, with host-owned confirmation rules and safe errors. Draft characters are never selectable.
 
 All notable changes to this project will be documented in this file.
+
 ## Unreleased
 
 - **Added**
@@ -414,3 +429,4 @@ All notable changes to this project will be documented in this file.
 [0.1.27]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.27
 [0.1.28]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.28
 [0.1.29]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.29
+[0.2.0]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.2.0
