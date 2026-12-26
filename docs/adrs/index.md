@@ -15,3 +15,5 @@
 - [ADR 0012: Speech rollout compatibility](adr-0012-speech-rollout-compatibility.md)
 - [ADR 0013: Trusted self-hosted CI](adr-0013-trusted-self-hosted-ci.md)
 - [ADR 0014: Runtime contract validation](adr-0014-runtime-contract-validation.md)
+
+- [ADR0015 — Shared character entry policy](adr-0015-character-entry-policy.md)
