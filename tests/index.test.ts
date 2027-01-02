@@ -2072,6 +2072,95 @@ describe("@plasius/player-system", () => {
     ).toEqual(["spellcraft"]);
   });
 
+  describe("commerce fallback is not crafting apprenticeship authority", () => {
+    const institution = (institutionId: "academy" | "school" | "apprenticeship", ready = true) =>
+      createPlayerSystemTrainingInstitutionReadiness({
+        institutionId,
+        ready,
+        label: institutionId + " readiness",
+        requirement: "Fixture stage requirement.",
+        reason: ready ? "stage-unlocked" : "stage-locked",
+      });
+    const authority = (
+      authorityId: "training" | "commerce" | "spellcraft" | "item-crafting" | "dungeon-crafting",
+      eligible: boolean
+    ) => createPlayerSystemTrainingAuthorityHandoff({
+      authorityId,
+      eligible,
+      label: authorityId + " handoff",
+      handoffSurface: "fixture:" + authorityId,
+      reason: eligible ? "authority-ready" : "authority-blocked",
+    });
+    const actualCrafting = ["spellcraft", "item-crafting", "dungeon-crafting"] as const;
+
+    it.each(["externalized", "hybrid"] as const)(
+      "keeps commerce visible and falls back when every real authority is blocked (%s)",
+      (growthFocus) => {
+        const commerce = authority("commerce", true);
+        const routing = createPlayerSystemTrainingRoutingState({
+          growthFocus,
+          institutionReadiness: [institution("apprenticeship"), institution("academy")],
+          authorityEligibility: [
+            authority("training", true),
+            commerce,
+            ...actualCrafting.map(id => authority(id, false)),
+          ],
+        });
+        expect(routing.recommendation).toEqual({
+          routeId: "academy", focus: growthFocus, reason: "advanced-academy",
+        });
+        expect(routing.craftingAuthorities).toEqual([
+          commerce, ...actualCrafting.map(id => authority(id, false)),
+        ]);
+      }
+    );
+
+    it.each(["externalized", "hybrid"] as const)(
+      "uses school or field practice when commerce is the only eligible handoff (%s)",
+      (growthFocus) => {
+        const authorityEligibility = [authority("commerce", true)];
+        const apprenticeship = institution("apprenticeship");
+        expect(createPlayerSystemTrainingRoutingState({
+          growthFocus, institutionReadiness: [apprenticeship, institution("school")], authorityEligibility,
+        }).recommendation.routeId).toBe("school");
+        expect(createPlayerSystemTrainingRoutingState({
+          growthFocus, institutionReadiness: [apprenticeship], authorityEligibility,
+        }).recommendation).toEqual({
+          routeId: "field-practice", focus: growthFocus, reason: "no-institution-ready",
+        });
+        expect(createPlayerSystemTrainingRoutingState({
+          growthFocus, institutionReadiness: [apprenticeship], authorityEligibility: [authority("training", true)],
+        }).recommendation.routeId).toBe("field-practice");
+      }
+    );
+
+    it.each(actualCrafting)("permits %s when institution and focus allow it", (authorityId) => {
+      for (const growthFocus of ["externalized", "hybrid"] as const) {
+        const authorityEligibility = [
+          authority("commerce", false),
+          ...actualCrafting.map(id => authority(id, id === authorityId)),
+        ];
+        expect(createPlayerSystemTrainingRoutingState({
+          growthFocus,
+          institutionReadiness: [institution("apprenticeship"), institution("academy")],
+          authorityEligibility,
+        }).recommendation).toEqual({
+          routeId: "apprenticeship", focus: growthFocus, reason: "crafting-apprenticeship",
+        });
+        expect(createPlayerSystemTrainingRoutingState({
+          growthFocus,
+          institutionReadiness: [institution("apprenticeship", false), institution("academy")],
+          authorityEligibility,
+        }).recommendation.routeId).toBe("academy");
+        expect(createPlayerSystemTrainingRoutingState({
+          growthFocus: "internalized",
+          institutionReadiness: [institution("apprenticeship"), institution("academy")],
+          authorityEligibility,
+        }).recommendation.routeId).toBe("academy");
+      }
+    });
+  });
+
   it("fails closed for invalid JavaScript-style training-routing inputs", () => {
     expect(() =>
       createPlayerSystemTrainingInstitutionReadiness({

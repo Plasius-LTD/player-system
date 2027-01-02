@@ -4008,8 +4008,13 @@ function resolveTrainingRecommendation(
   institutions: readonly PlayerSystemTrainingInstitutionReadiness[],
   craftingAuthorities: readonly PlayerSystemTrainingAuthorityHandoff[]
 ): PlayerSystemTrainingRecommendation {
+  // Commerce is an interim handoff, not a crafting-specialization authority.
   const hasEligibleCraftingAuthority = craftingAuthorities.some(
-    (entry) => entry.eligible
+    (entry) => entry.eligible && (
+      entry.authorityId === "spellcraft" ||
+      entry.authorityId === "item-crafting" ||
+      entry.authorityId === "dungeon-crafting"
+    )
   );
   const readyByInstitution = new Map(
     institutions.map((entry) => [entry.institutionId, entry] as const)
