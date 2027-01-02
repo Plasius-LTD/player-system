@@ -3,6 +3,20 @@
 ## [Unreleased]
 
 - **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.3.0] - 2027-01-02
+
+- **Added**
   - Prepare independently confirmed active-character replacement comparisons under the existing character entry policy without adding authority, persistence or actor transitions (#121).
 
 - **Changed**
@@ -430,3 +444,4 @@ All notable changes to this project will be documented in this file.
 [0.1.28]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.28
 [0.1.29]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.1.29
 [0.2.0]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.2.0
+[0.3.0]: https://github.com/Plasius-LTD/player-system/releases/tag/v0.3.0
