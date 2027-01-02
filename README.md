@@ -471,3 +471,13 @@ current selection before world/System effects. These pure helpers grant no
 authority and do not create a second character store.
 See [the contract](docs/character-entry-policy.md) and
 [ADR0015](docs/adrs/adr-0015-character-entry-policy.md).
+
+For voluntary permanent restart, the additive `prepareActiveCharacterReplacement`
+helper matches an exact versioned request to independently verified owner/session,
+current selected roster and actor revisions, an unused ready target and explicit
+direct-player confirmation. It returns immutable comparisons for the existing
+actor retirement contract; it neither selects the new character nor retires the
+former one. The consuming host must conditionally commit both, reconcile world
+effects, enforce session freshness and return original durable retry receipts.
+See [ADR0016](docs/adrs/adr-0016-character-replacement-preparation.md) and
+[TDR0007](docs/tdrs/tdr-0007-character-replacement-preparation.md).

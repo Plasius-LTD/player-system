@@ -17,3 +17,5 @@
 - [ADR 0014: Runtime contract validation](adr-0014-runtime-contract-validation.md)
 
 - [ADR0015 — Shared character entry policy](adr-0015-character-entry-policy.md)
+
+- [ADR0016 — Character replacement preparation](adr-0016-character-replacement-preparation.md)
