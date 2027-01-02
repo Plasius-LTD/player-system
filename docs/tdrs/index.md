@@ -6,3 +6,5 @@
 - [TDR-0004: Guild-Quest Synchronization and Synergy Orchestration](./tdr-0004-guild-quest-synchronization-and-synergy-orchestration.md)
 - [TDR-0005: MCC Guidance and Spellcraft Steering](./tdr-0005-mcc-guidance-and-spellcraft-steering.md)
 - [TDR-0006: Tutorial Progression Runtime Surface](./tdr-0006-tutorial-progression-runtime-surface.md)
+
+- [TDR0007 — Character replacement preparation](tdr-0007-character-replacement-preparation.md)

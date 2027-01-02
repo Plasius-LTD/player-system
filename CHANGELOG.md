@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 - **Added**
-  - (placeholder)
+  - Prepare independently confirmed active-character replacement comparisons under the existing character entry policy without adding authority, persistence or actor transitions (#121).
 
 - **Changed**
   - (placeholder)
