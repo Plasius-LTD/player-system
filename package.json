@@ -1,6 +1,6 @@
 {
   "name": "@plasius/player-system",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Non-rendering Player System orchestration contracts and helpers for Plasius game experiences",
   "type": "module",
   "sideEffects": false,
