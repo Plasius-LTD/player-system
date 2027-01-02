@@ -9,7 +9,7 @@
   - (placeholder)
 
 - **Fixed**
-  - (placeholder)
+  - Keep an eligible interim commerce handoff visible without treating it as a crafting-specialization authority for apprenticeship routing; fall back to the next ready institution or field practice when no real crafting authority is eligible (#51).
 
 - **Security**
   - (placeholder)
